@@ -1,0 +1,26 @@
+/* The TV app animates pages and scrolling but snaps focus. This adds the missing layer.
+   It uses scale and translate, never transform, which the app sets itself. */
+#host-osd {
+  position: fixed; left: 50%; bottom: 72px; translate: -50% 0; z-index: 9999; pointer-events: none;
+  display: flex; align-items: center; gap: 20px; padding: 20px 36px 20px 28px; border-radius: 99px;
+  background: rgba(40, 40, 40, .96); color: #fff; box-shadow: 0 16px 48px rgba(0, 0, 0, .5);
+  font: 700 30px SpotifyMixUI, "Segoe UI", sans-serif; opacity: 0;
+}
+#host-osd svg { width: 36px; height: 36px; fill: #1ed760 }
+
+.tile__cover-art, .genre-card, .media-tile-image, .tile-shortcut, .button, .chip, .icon-button,
+.list-button, .avatar, .entity-list-row, .now-playing-bar {
+  transition: scale .28s cubic-bezier(.2, 1.5, .4, 1), background-color .18s ease-out,
+    box-shadow .18s ease-out, border-color .18s ease-out;
+}
+.tile--focused .tile__cover-art, .genre-card--focused, .media-tile-image--focused { scale: 1.05 }
+.button--focused, .chip--focused, .icon-button--focused, .avatar--focused { scale: 1.06 }
+.tile-shortcut--focused { background-color: rgba(255, 255, 255, .2) }
+
+[class*="--focused"]::before { animation: host-ring .24s cubic-bezier(.2, 1.2, .4, 1) }
+@keyframes host-ring { from { opacity: 0; scale: 1.1 } }
+
+[data-pressed] { scale: .94 !important; transition-duration: .07s !important }
+
+.content-section { animation: host-page .38s cubic-bezier(.2, .8, .2, 1) }
+@keyframes host-page { from { opacity: 0; translate: 0 28px } }

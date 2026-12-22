@@ -1,0 +1,24 @@
+#host-keyboard {
+  position: fixed; left: 50%; bottom: 48px; translate: -50% 0; z-index: 9998;
+  display: grid; gap: 10px; padding: 24px; border-radius: 28px;
+  background: rgba(24, 24, 24, .97); box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
+  font: 700 32px SpotifyMixUI, "Segoe UI", sans-serif; color: #fff;
+  animation: host-keyboard .3s cubic-bezier(.2, .9, .3, 1);
+}
+#host-keyboard[data-side=top] { top: 48px; bottom: auto }
+@keyframes host-keyboard { from { opacity: 0; translate: -50% 60px } }
+#host-keyboard div { display: flex; gap: 10px; justify-content: center }
+#host-keyboard button {
+  flex: 0 0 86px; height: 70px; border-radius: 12px; background: #2f2f2f; color: inherit; font: inherit;
+  display: flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer;
+  transition: scale .16s cubic-bezier(.2, 1.5, .4, 1), background-color .1s;
+}
+#host-keyboard button.wide { flex-basis: 182px; font-size: 26px }
+#host-keyboard button.space { flex-basis: 374px; font-size: 26px }
+#host-keyboard button.done { background: #1ed760; color: #000 }
+#host-keyboard button[aria-pressed=true] { background: #6a6a6a }
+#host-keyboard button.current { background: #fff; color: #000; scale: 1.1 }
+#host-keyboard kbd {
+  font: 700 20px "Segoe UI", "Segoe UI Symbol", sans-serif; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 17px;
+  box-sizing: border-box; display: grid; place-items: center; background: rgba(127, 127, 127, .35);
+}
